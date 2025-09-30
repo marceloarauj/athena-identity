@@ -1,0 +1,6 @@
+@Identity_HostAddress = http://localhost:5216
+
+POST {{Identity_HostAddress}}/api/authentication
+Accept: application/json
+
+###

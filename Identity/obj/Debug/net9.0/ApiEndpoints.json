@@ -1,0 +1,12 @@
+[
+  {
+    "ContainingType": "Identity.Controllers.AuthenticationController",
+    "Method": "Create",
+    "RelativePath": "api/Authentication",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]
