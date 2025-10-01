@@ -7,7 +7,8 @@ namespace Identity.Application.Applications
     {
         public async Task Authenticate(LoginRequestDto login)
         {
-            await identityProvider.UserAuthentication(login);
+            await identityProvider.SystemAuthentication();
+            //await identityProvider.UserAuthentication(login);
         }
     }
 }

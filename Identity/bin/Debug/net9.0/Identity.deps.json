@@ -16,6 +16,19 @@
           "Identity.dll": {}
         }
       },
+      "AutoMapper/15.0.1": {
+        "dependencies": {
+          "Microsoft.Extensions.Logging": "9.0.9",
+          "Microsoft.Extensions.Options": "9.0.9",
+          "Microsoft.IdentityModel.JsonWebTokens": "8.0.1"
+        },
+        "runtime": {
+          "lib/net9.0/AutoMapper.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "15.0.1.0"
+          }
+        }
+      },
       "MediatR/13.0.0": {
         "dependencies": {
           "MediatR.Contracts": "2.0.1",
@@ -360,6 +373,7 @@
       },
       "Identity.Infrastructure/1.0.0": {
         "dependencies": {
+          "AutoMapper": "15.0.1",
           "Identity.Application": "1.0.0",
           "Identity.Domain": "1.0.0",
           "Microsoft.EntityFrameworkCore": "9.0.9",
@@ -374,9 +388,9 @@
           }
         }
       },
-      "OramelcLibrary/1.0.0.0": {
+      "AthenaUnionLibrary/1.0.0.0": {
         "runtime": {
-          "OramelcLibrary.dll": {
+          "AthenaUnionLibrary.dll": {
             "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -389,6 +403,13 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "AutoMapper/15.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-kNo7iIAi4p4XxoEbfif2WUQtc6RTx+UteiRYPqCOKj+4q4+YaWono06qTxoHBy+0N1HdganA//k5p/VmWw2AMA==",
+      "path": "automapper/15.0.1",
+      "hashPath": "automapper.15.0.1.nupkg.sha512"
     },
     "MediatR/13.0.0": {
       "type": "package",
@@ -608,7 +629,7 @@
       "serviceable": false,
       "sha512": ""
     },
-    "OramelcLibrary/1.0.0.0": {
+    "AthenaUnionLibrary/1.0.0.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""

@@ -2,5 +2,10 @@
 
 POST {{Identity_HostAddress}}/api/authentication
 Accept: application/json
+Content-Type: application/json
 
+{
+    "Username": "athena-union-adm",
+    "Password": "abc123"
+}
 ###

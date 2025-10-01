@@ -44,11 +44,9 @@ D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\Npgsql.EntityFrame
 D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\Identity.Application.dll
 D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\Identity.Domain.dll
 D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\Identity.Infrastructure.dll
-D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\OramelcLibrary.dll
 D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\Identity.Application.pdb
 D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\Identity.Infrastructure.pdb
 D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\Identity.Domain.pdb
-D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\OramelcLibrary.pdb
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\Identity.MvcApplicationPartsAssemblyInfo.cs
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\rjimswa.dswa.cache.json
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
@@ -58,10 +56,12 @@ D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\staticwebassets.bu
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\staticwebassets.build.json.cache
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\staticwebassets.development.json
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\staticwebassets.build.endpoints.json
-D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\Identity.csproj.Up2Date
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\Identity.dll
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\refint\Identity.dll
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\Identity.pdb
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\Identity.genruntimeconfig.cache
 D:\Projetos\OramelcProject\Identity\Identity\obj\Debug\net9.0\ref\Identity.dll
+D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\AutoMapper.dll
+D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\AthenaUnionLibrary.dll
+D:\Projetos\OramelcProject\Identity\Identity\bin\Debug\net9.0\AthenaUnionLibrary.pdb

@@ -2,6 +2,7 @@
 using Identity.Application.Interfaces;
 using Identity.Infrastructure.IdentityProvider;
 using Identity.Infrastructure.Options;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Identity.Infrastructure
 {
@@ -28,6 +29,10 @@ namespace Identity.Infrastructure
                 throw new NullReferenceException("Configuration is null");
             
             services.AddHttpClient();
+            services.AddAutoMapper(cfg =>
+            {
+                cfg.AddProfile<MappingProfile>();
+            }, typeof(ServiceCollectionExtensions).Assembly);
 
             services.AddTransient<AuthenticationApplication>();
 
