@@ -1,11 +1,12 @@
 .vs
 .vscode
 
-**/bin/
-**/obj/
-
 *.dll
 *.pdb
 *.exe
 *.nuget
 *.cache
+
+# Ignore bin and obj folders for all projects
+**/bin/
+**/obj/
