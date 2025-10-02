@@ -23,9 +23,6 @@
     <Reference Include="AthenaUnionLibrary">
       <HintPath>..\..\OramelcLibrary\OramelcLibrary\bin\Debug\net9.0\AthenaUnionLibrary.dll</HintPath>
     </Reference>
-    <Reference Include="OramelcLibrary">
-      <HintPath>..\..\OramelcLibrary\OramelcLibrary\bin\Debug\net9.0\OramelcLibrary.dll</HintPath>
-    </Reference>
   </ItemGroup>
 
 </Project>
