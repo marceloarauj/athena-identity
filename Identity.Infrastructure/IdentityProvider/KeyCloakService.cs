@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using AthenaUnionLibrary.Requests;
+using AutoMapper;
 using Identity.Application.Dto.Input;
 using Identity.Application.Dto.Output;
 using Identity.Application.Interfaces;
@@ -7,7 +8,6 @@ using Identity.Infrastructure.IdentityProvider.Output;
 using Identity.Infrastructure.Options;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using AthenaUnionLibrary.Requests;
 
 namespace Identity.Infrastructure.IdentityProvider
 {
