@@ -14,7 +14,9 @@ namespace Identity.Infrastructure
         public DbSet<RoleEntity> Roles { get; set; }
         public DbSet<UserEntity> Users { get; set; }
         public DbSet<InstitutionEntity> Institutions { get; set; }
+        public DbSet<InstitutionDesignEntity> InstitutionDesigns { get; set; }
         public DbSet<PermissionEntity> Permissions { get; set; }
         public DbSet<PermissionGroupEntity> PermissionGroups { get; set; }
+        public DbSet<UserPermissionEntity> UserPermissions { get; set; }
     }
 }
