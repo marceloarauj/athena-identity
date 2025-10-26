@@ -1,8 +1,9 @@
 ﻿using Identity.Application.Applications;
 using Identity.Application.Interfaces;
+using Identity.Application.Options;
 using Identity.Infrastructure.IdentityProvider;
 using Identity.Infrastructure.Options;
-using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
 
 namespace Identity.Infrastructure
 {
@@ -17,10 +18,11 @@ namespace Identity.Infrastructure
 
         public static void AddServiceOptions(this IServiceCollection services)
         {
-            if(Configuration == null) 
+            if (Configuration == null)
                 throw new NullReferenceException("Configuration is null");
 
             services.Configure<KeyCloakOptions>(Configuration.GetSection("KeyCloak"));
+            services.Configure<IdentityOptions>(Configuration.GetSection("Identity"));
         }
 
         public static void AddServices(this IServiceCollection services) 
@@ -34,8 +36,10 @@ namespace Identity.Infrastructure
                 cfg.AddProfile<MappingProfile>();
             }, typeof(ServiceCollectionExtensions).Assembly);
 
-            services.AddTransient<AuthenticationApplication>();
+            services.AddDbContext<AppDbContext>(options =>
+                options.UseNpgsql(Configuration.GetConnectionString("postgresql")));
 
+            services.AddTransient<AuthenticationApplication>();
             services.AddTransient<KeyCloakDelegatingHandler>();
         }
 
