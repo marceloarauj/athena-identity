@@ -5,32 +5,39 @@ using Identity.Application.Interfaces;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using Identity.Application.Dto.Output;
-using Microsoft.Extensions.Options;
 using Identity.Application.Options;
+using AthenaUnionLibrary.ApiResponse;
+using MediatR;
+using Identity.Application.Queries.UserPermission;
+using Microsoft.Extensions.Options;
 
 namespace Identity.Application.Applications
 {
-    public class AuthenticationApplication(IIdentityProvider identityProvider, IOptions<IdentityOptions> options)
+    public class AuthenticationApplication
+    (
+        IIdentityProvider identityProvider,
+        IOptions<IdentityOptions> options,
+        IMediator mediator
+    )
     {
         private readonly IdentityOptions _options = options.Value;
 
-        public async Task Authenticate(LoginRequestDto login)
+        public async Task<AthenaApiResponse<LoginResponseDto>> Authenticate(LoginRequestDto login)
         {
-            var token = await identityProvider.UserAuthentication(login) ?? throw new Exception("Authentication failed");
+            var token = await identityProvider.UserAuthentication(login);
 
-            GenerateEnrichedJwtToken(token);
+            if (token is null) return AthenaApiResponse<LoginResponseDto>.Fail("Authentication failed");
+
+            var enrichedToken = await GenerateEnrichedJwtToken("abc123");
+
+            return AthenaApiResponse<LoginResponseDto>.Ok(enrichedToken);
         }
 
-        private void GenerateEnrichedJwtToken(LoginResponseDto login)
+        private async Task<LoginResponseDto> GenerateEnrichedJwtToken(string sub)
         {
-            var permissions = new List<string>
-            {
-                "read",
-                "write",
-                "delete"
-            };
+            var permissions = await mediator.Send(new GetUserPermissionsQuery(sub));
 
-            var key = Encoding.ASCII.GetBytes(_options.Key); 
+            var key = Encoding.ASCII.GetBytes(_options.Key);
 
             var claims = new List<Claim>
             {
@@ -39,7 +46,7 @@ namespace Identity.Application.Applications
                 new(JwtRegisteredClaimNames.Iat, DateTime.UtcNow.ToString(), ClaimValueTypes.Integer64)
             };
 
-            claims.AddRange(permissions.Select(permission => new Claim("permission", permission)));
+            claims.AddRange(permissions.Where(p => p.IsGranted).Select(permission => new Claim("permission", permission.Code)));
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {
@@ -47,15 +54,18 @@ namespace Identity.Application.Applications
                 Expires = DateTime.UtcNow.AddMinutes(_options.ExpiresIn),
                 SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature),
                 Issuer = _options.Issuer,
-                Audience = "sua-audience" //todo: ajustar audience
+                Audience = _options.Audience
             };
 
             var tokenHandler = new JwtSecurityTokenHandler();
             var token = tokenHandler.CreateToken(tokenDescriptor);
             var response = tokenHandler.WriteToken(token);
-            
-            //return response;
+
+            return new LoginResponseDto
+            {
+                Token = response,
+                ExpiresIn = _options.ExpiresIn
+            };
         }
-        
     }
 }

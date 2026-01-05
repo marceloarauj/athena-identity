@@ -39,11 +39,11 @@ namespace Identity.Infrastructure.IdentityProvider
 
             if (!response.Success)
             {
-                logger.LogError("Failed to request AdminAuthentication {error}", response.Error);
+                logger.LogInformation("Failed to Authenticate: {error}", response.Error);
                 return null;
             }
 
-            return mapper.Map<LoginResponseDto?>(response);
+            return mapper.Map<LoginResponseDto>(response.Response);
         }
 
         public async Task<LoginResponseDto?> SystemAuthentication()

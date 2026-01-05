@@ -1,3 +1,4 @@
+using Identity.Application.Dto.Input;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Identity.Controllers
@@ -6,5 +7,12 @@ namespace Identity.Controllers
     [ApiController]
     public class RegisterController : ControllerBase
     {
+        [HttpPost]
+        public IActionResult User(UserRegisterDto user)
+        {
+
+            return null;
+        }
+
     }
 }

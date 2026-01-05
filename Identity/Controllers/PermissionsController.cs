@@ -1,4 +1,5 @@
 using AthenaUnionLibrary.ApiResponse;
+using Identity.Application.Applications;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
@@ -6,12 +7,8 @@ namespace Identity.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class PermissionController : ControllerBase
+    public class PermissionController(PermissionApplication permissionApplication) : ControllerBase
     {
-        public PermissionController()
-        {
-        }
-
         [HttpGet]
         public IActionResult GetAll()
         {

@@ -1,8 +1,10 @@
 ﻿using Identity.Application.Applications;
 using Identity.Application.Interfaces;
 using Identity.Application.Options;
+using Identity.Application.Queries.UserPermission;
 using Identity.Infrastructure.IdentityProvider;
 using Identity.Infrastructure.Options;
+using Identity.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace Identity.Infrastructure
@@ -36,8 +38,15 @@ namespace Identity.Infrastructure
                 cfg.AddProfile<MappingProfile>();
             }, typeof(ServiceCollectionExtensions).Assembly);
 
+            services.AddMediatR(cfg =>
+            {
+                cfg.RegisterServicesFromAssembly(typeof(GetUserPermissionsHandler).Assembly);
+            });
+
             services.AddDbContext<AppDbContext>(options =>
                 options.UseNpgsql(Configuration.GetConnectionString("postgresql")));
+
+            services.AddScoped<IUserPermissionRepository, UserPermissionRepository>();
 
             services.AddTransient<AuthenticationApplication>();
             services.AddTransient<KeyCloakDelegatingHandler>();
