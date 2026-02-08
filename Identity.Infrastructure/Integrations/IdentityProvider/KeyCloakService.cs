@@ -2,14 +2,16 @@
 using AutoMapper;
 using Identity.Application.Dto.Input;
 using Identity.Application.Dto.Output;
-using Identity.Application.Interfaces;
-using Identity.Infrastructure.IdentityProvider.Input;
-using Identity.Infrastructure.IdentityProvider.Output;
+using Identity.Application.Interfaces.Services;
+using Identity.Infrastructure.Integrations.IdentityProvider.Input;
+using Identity.Infrastructure.Integrations.IdentityProvider.Output;
 using Identity.Infrastructure.Options;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using System;
+using System.Net.Http.Json;
 
-namespace Identity.Infrastructure.IdentityProvider
+namespace Identity.Infrastructure.Integrations.IdentityProvider
 {
     public class KeyCloakService
     (
@@ -60,7 +62,29 @@ namespace Identity.Infrastructure.IdentityProvider
 
             var response = await _httpClient.PostFormUrlEncoded<LoginRequest, LoginResponse>(url, login);
 
-            return mapper.Map<LoginResponseDto?>(response);
+            return mapper.Map<LoginResponseDto?>(response.Response);
+        }
+
+        public async Task CreateUser(UserRegisterDto dto)
+        {
+            var realmUrl = string.Format(_options.RegisterUrl, _options.Realm);
+            string url = $"{_options.BaseUrl}/{realmUrl}";
+
+            var user = new UserRegisterRequest
+            {
+                Email = dto.Email,
+                UserName = dto.Email,
+                FirstName = dto.FirstName,
+                LastName = dto.LastName
+            };
+
+            var token = await SystemAuthentication();
+
+            _httpClient.DefaultRequestHeaders.Add("Authorization", $"Bearer {token?.Token}");
+
+            var response = await _httpClient.Post<UserRegisterRequest, object>(url, user); //requer correção, o usuario foi criado porém, a lib de request deu erro ao serializar um status 201
+            //além disso deve pegar o sub do header Location na request, ajusta a lib para esse cenário também
+
         }
     }
 }

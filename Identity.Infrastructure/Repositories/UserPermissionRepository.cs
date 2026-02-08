@@ -1,21 +1,19 @@
-using AutoMapper;
-using Identity.Application.Dto.Output;
-using Identity.Application.Interfaces;
+using Identity.Application.Interfaces.Repositories;
+using Identity.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Identity.Infrastructure.Repositories
 {
-    public class UserPermissionRepository(AppDbContext dbContext, IMapper mapper) : IUserPermissionRepository
+    public class UserPermissionRepository(AppDbContext dbContext) : IUserPermissionRepository
     {
-        public async Task<List<UserPermissionResponseDto>> GetAllPermissions(string sub)
+        public async Task<List<UserPermissionEntity>> GetAllPermissions(string sub)
         {
-            var users = await dbContext.Users
-                .Where(u => u.Sub == sub)
-                .Include(u => u.UserPermissions)
-                .ThenInclude(up => up.Permission)
-                .FirstOrDefaultAsync() ?? throw new Exception("User not found");
+            var users = await dbContext.UserPermissions
+                .Where(up => up.User.Sub == sub)
+                .Include(up => up.Permission)
+                .ToListAsync();
 
-            return mapper.Map<List<UserPermissionResponseDto>>(users.UserPermissions);
+            return users;
         }
 
         public bool GrantPermission(Guid userId, string code, bool granted)
@@ -28,23 +26,13 @@ namespace Identity.Infrastructure.Repositories
                 .Where(up => up.UserId == userId && up.PermissionId == permission.Id)
                 .FirstOrDefault();
 
-            if (userPermission == null) return false; //TODO: Decide if we want to create a new UserPermission entry here
+            if (userPermission == null) return false;
 
             userPermission.IsGranted = granted;
 
             dbContext.SaveChanges();
 
             return true;
-        }
-
-        public bool HasPermission(string userId, string permission)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void RevokePermission(string userId, string permission)
-        {
-            throw new NotImplementedException();
         }
     }
 }

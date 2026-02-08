@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace Identity.Infrastructure.IdentityProvider.Output
+namespace Identity.Infrastructure.Integrations.IdentityProvider.Output
 {
     public class LoginResponse
     {

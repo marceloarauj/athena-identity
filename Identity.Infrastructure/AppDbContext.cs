@@ -5,7 +5,6 @@ namespace Identity.Infrastructure
 {
     public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
     {
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -18,5 +17,6 @@ namespace Identity.Infrastructure
         public DbSet<PermissionEntity> Permissions { get; set; }
         public DbSet<PermissionGroupEntity> PermissionGroups { get; set; }
         public DbSet<UserPermissionEntity> UserPermissions { get; set; }
+        public DbSet<RolePermissionEntity> RolePermissions { get; set; }
     }
 }

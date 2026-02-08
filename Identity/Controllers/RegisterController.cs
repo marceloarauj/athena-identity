@@ -1,17 +1,20 @@
+using AthenaUnionLibrary.ApiResponse;
+using Identity.Application.Commands;
 using Identity.Application.Dto.Input;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Identity.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class RegisterController : ControllerBase
+    public class RegisterController(IMediator mediator) : ControllerBase
     {
         [HttpPost]
-        public IActionResult User(UserRegisterDto user)
+        public async Task<IActionResult> RegisterUser([FromBody] UserRegisterDto dto)
         {
-
-            return null;
+            var response = await mediator.Send(new UserRegisterCommand(dto));
+            return response.AsResult();
         }
 
     }

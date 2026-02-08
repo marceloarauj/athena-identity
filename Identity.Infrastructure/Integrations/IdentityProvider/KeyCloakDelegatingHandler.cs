@@ -1,4 +1,4 @@
-﻿namespace Identity.Infrastructure.IdentityProvider
+﻿namespace Identity.Infrastructure.Integrations.IdentityProvider
 {
     public class KeyCloakDelegatingHandler : DelegatingHandler
     {

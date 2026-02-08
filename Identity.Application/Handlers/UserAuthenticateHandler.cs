@@ -1,42 +1,43 @@
-﻿using System.Security.Claims;
-using System.Text;
-using Identity.Application.Dto.Input;
-using Identity.Application.Interfaces;
+﻿using AthenaUnionLibrary.ApiResponse;
+using Identity.Application.Commands;
+using Identity.Application.Dto.Output;
+using Identity.Application.Interfaces.Repositories;
+using Identity.Application.Interfaces.Services;
+using Identity.Application.Options;
+using Identity.Domain.Entities;
+using MediatR;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
-using Identity.Application.Dto.Output;
-using Identity.Application.Options;
-using AthenaUnionLibrary.ApiResponse;
-using MediatR;
-using Identity.Application.Queries.UserPermission;
-using Microsoft.Extensions.Options;
+using System.Security.Claims;
+using System.Text;
 
-namespace Identity.Application.Applications
+namespace Identity.Application.Handlers
 {
-    public class AuthenticationApplication
+    public class UserAuthenticateHandler
     (
         IIdentityProvider identityProvider,
-        IOptions<IdentityOptions> options,
-        IMediator mediator
-    )
+        IUserPermissionRepository userPermission,
+        IOptions<IdentityOptions> options
+    ) : IRequestHandler<UserAuthenticateCommand, AthenaApiResponse<LoginResponseDto>>
     {
         private readonly IdentityOptions _options = options.Value;
 
-        public async Task<AthenaApiResponse<LoginResponseDto>> Authenticate(LoginRequestDto login)
+        public async Task<AthenaApiResponse<LoginResponseDto>> Handle(UserAuthenticateCommand request, CancellationToken cancellationToken)
         {
-            var token = await identityProvider.UserAuthentication(login);
+            var token = await identityProvider.UserAuthentication(request.Dto);
 
             if (token is null) return AthenaApiResponse<LoginResponseDto>.Fail("Authentication failed");
 
-            var enrichedToken = await GenerateEnrichedJwtToken("abc123");
+            var permissions = await userPermission.GetAllPermissions("abc123");
+
+            var enrichedToken = await GenerateEnrichedJwtToken(permissions);
 
             return AthenaApiResponse<LoginResponseDto>.Ok(enrichedToken);
         }
 
-        private async Task<LoginResponseDto> GenerateEnrichedJwtToken(string sub)
+        private async Task<LoginResponseDto> GenerateEnrichedJwtToken(List<UserPermissionEntity> permissions)
         {
-            var permissions = await mediator.Send(new GetUserPermissionsQuery(sub));
-
             var key = Encoding.ASCII.GetBytes(_options.Key);
 
             var claims = new List<Claim>
@@ -46,7 +47,7 @@ namespace Identity.Application.Applications
                 new(JwtRegisteredClaimNames.Iat, DateTime.UtcNow.ToString(), ClaimValueTypes.Integer64)
             };
 
-            claims.AddRange(permissions.Where(p => p.IsGranted).Select(permission => new Claim("permission", permission.Code)));
+            claims.AddRange(permissions.Where(p => p.IsGranted).Select(permission => new Claim("permission", permission.Permission.Code)));
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {

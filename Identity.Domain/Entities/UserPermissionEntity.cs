@@ -16,7 +16,17 @@ namespace Identity.Domain.Entities
         [Column("is_granted")]
         public bool IsGranted { get; set; }
 
-        public required UserEntity User { get; set; }
-        public required PermissionEntity Permission { get; set; }
+        public  UserEntity? User { get; set; }
+        public  PermissionEntity? Permission { get; set; }
+
+        public void GrantPermission()
+        {
+            IsGranted = true;
+        }
+
+        public void RevokePermission()
+        {
+            IsGranted = false;
+        }
     }
 }

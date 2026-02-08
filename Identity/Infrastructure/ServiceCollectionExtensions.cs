@@ -1,10 +1,11 @@
-﻿using Identity.Application.Applications;
-using Identity.Application.Interfaces;
+﻿using Identity.Application.Handlers;
+using Identity.Application.Interfaces.Repositories;
+using Identity.Application.Interfaces.Services;
 using Identity.Application.Options;
-using Identity.Application.Queries.UserPermission;
-using Identity.Infrastructure.IdentityProvider;
+using Identity.Infrastructure.Integrations.IdentityProvider;
 using Identity.Infrastructure.Options;
 using Identity.Infrastructure.Repositories;
+using Identity.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace Identity.Infrastructure
@@ -18,44 +19,44 @@ namespace Identity.Infrastructure
             Configuration ??= configuration;
         }
 
-        public static void AddServiceOptions(this IServiceCollection services)
+        extension(IServiceCollection services)
         {
-            if (Configuration == null)
-                throw new NullReferenceException("Configuration is null");
-
-            services.Configure<KeyCloakOptions>(Configuration.GetSection("KeyCloak"));
-            services.Configure<IdentityOptions>(Configuration.GetSection("Identity"));
-        }
-
-        public static void AddServices(this IServiceCollection services) 
-        {
-            if (Configuration == null)
-                throw new NullReferenceException("Configuration is null");
-            
-            services.AddHttpClient();
-            services.AddAutoMapper(cfg =>
+            public void AddServiceOptions()
             {
-                cfg.AddProfile<MappingProfile>();
-            }, typeof(ServiceCollectionExtensions).Assembly);
+                if (Configuration == null)
+                    throw new NullReferenceException("Configuration is null");
 
-            services.AddMediatR(cfg =>
+                services.Configure<KeyCloakOptions>(Configuration.GetSection("KeyCloak"));
+                services.Configure<IdentityOptions>(Configuration.GetSection("Identity"));
+            }
+
+            public void AddServices()
             {
-                cfg.RegisterServicesFromAssembly(typeof(GetUserPermissionsHandler).Assembly);
-            });
+                if (Configuration == null)
+                    throw new NullReferenceException("Configuration is null");
 
-            services.AddDbContext<AppDbContext>(options =>
-                options.UseNpgsql(Configuration.GetConnectionString("postgresql")));
+                services.AddHttpClient();
 
-            services.AddScoped<IUserPermissionRepository, UserPermissionRepository>();
+                services.AddAutoMapperProfiles();
+                services.AddMediatRHandlers();
 
-            services.AddTransient<AuthenticationApplication>();
-            services.AddTransient<KeyCloakDelegatingHandler>();
-        }
+                services.AddDbContext<AppDbContext>(options =>
+                    options.UseNpgsql(Configuration.GetConnectionString("postgresql")));
 
-        public static void AddHttpClientServices(this IServiceCollection services)
-        {   
-            services.AddHttpClient<IIdentityProvider, KeyCloakService>()
-                .AddHttpMessageHandler<KeyCloakDelegatingHandler>();
+                services.AddTransient<IPermissionService, PermissionService>();
+                services.AddTransient<IUserRepository, UserRepository>();
+                services.AddTransient<IUserPermissionRepository, UserPermissionRepository>();
+
+                services.AddTransient<UserAuthenticateHandler>();
+                services.AddTransient<UserRegisterHandler>();
+                services.AddTransient<KeyCloakDelegatingHandler>();
+            }
+
+            public void AddHttpClientServices()
+            {
+                services.AddHttpClient<IIdentityProvider, KeyCloakService>()
+                    .AddHttpMessageHandler<KeyCloakDelegatingHandler>();
+            }
         }
     }
 }

@@ -9,3 +9,14 @@ Content-Type: application/json
     "Password": "abc123"
 }
 ###
+
+POST {{Identity_HostAddress}}/api/register
+Accept: application/json
+Content-Type: application/json
+
+{
+    "FirstName": "Usuario",
+    "LastName": "Sobrenome",
+    "Email": "usuario@email.com"
+}
+###

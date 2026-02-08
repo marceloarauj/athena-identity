@@ -1,18 +1,19 @@
 ﻿using AthenaUnionLibrary.ApiResponse;
-using Identity.Application.Applications;
+using Identity.Application.Commands;
 using Identity.Application.Dto.Input;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Identity.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AuthenticationController(AuthenticationApplication authentication) : ControllerBase
+    public class AuthenticationController(IMediator mediator) : ControllerBase
     {
         [HttpPost]
         public async Task<IActionResult> Authenticate([FromBody] LoginRequestDto dto)
         {
-            var response = await authentication.Authenticate(dto);
+            var response = await mediator.Send(new UserAuthenticateCommand(dto));
             return response.AsResult();
         }
     }

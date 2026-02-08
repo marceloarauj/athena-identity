@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace Identity.Infrastructure.IdentityProvider.Input
+namespace Identity.Infrastructure.Integrations.IdentityProvider.Input
 {
     public record LoginRequest
     {
