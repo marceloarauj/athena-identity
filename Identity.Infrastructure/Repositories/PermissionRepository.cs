@@ -6,9 +6,9 @@ namespace Identity.Infrastructure.Repositories
 {
     public class PermissionRepository(AppDbContext dbContext) : IPermissionRepository
     {
-        public async Task<List<PermissionEntity>> GetByIds(List<Guid> ids)
+        public async Task<List<PermissionEntity>> GetByCodesAsync(List<string> codes)
         {
-            return await dbContext.Permissions.Where(p => ids.Contains(p.Id)).ToListAsync();
+            return await dbContext.Permissions.Where(p => codes.Contains(p.Code)).ToListAsync();
         }
     }
 }

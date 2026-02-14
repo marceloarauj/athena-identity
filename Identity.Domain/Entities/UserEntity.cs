@@ -18,7 +18,7 @@ namespace Identity.Domain.Entities
         public required string Password { get; set; }
 
         [Column("sub")]
-        public required string Sub { get; set; }
+        public string? Sub { get; set; }
 
         [Column("institution_id")]
         [ForeignKey("InstitutionEntity")]
@@ -27,8 +27,8 @@ namespace Identity.Domain.Entities
         [Column("role_id")]
         [ForeignKey("RoleEntity")]
         public Guid RoleId { get; set; }
-        public required RoleEntity RoleEntity { get; set; }
-        public required InstitutionEntity InstitutionEntity { get; set; }
-        public required List<UserPermissionEntity> UserPermissions { get; set; }
+        public RoleEntity? RoleEntity { get; set; }
+        public InstitutionEntity? InstitutionEntity { get; set; }
+        public List<UserPermissionEntity>? UserPermissions { get; set; }
     }
 }

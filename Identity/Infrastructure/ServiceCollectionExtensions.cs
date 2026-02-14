@@ -36,7 +36,6 @@ namespace Identity.Infrastructure
                     throw new NullReferenceException("Configuration is null");
 
                 services.AddHttpClient();
-
                 services.AddAutoMapperProfiles();
                 services.AddMediatRHandlers();
 
@@ -44,9 +43,14 @@ namespace Identity.Infrastructure
                     options.UseNpgsql(Configuration.GetConnectionString("postgresql")));
 
                 services.AddTransient<IPermissionService, PermissionService>();
+
+                services.AddTransient<IUnitOfWork, UnitOfWork>();
                 services.AddTransient<IUserRepository, UserRepository>();
                 services.AddTransient<IUserPermissionRepository, UserPermissionRepository>();
+                services.AddTransient<IRoleRepository, RoleRepository>();
+                services.AddTransient<IRolePermissionRepository, RolePermissionRepository>();
 
+                services.AddTransient<CreateRoleHandler>();
                 services.AddTransient<UserAuthenticateHandler>();
                 services.AddTransient<UserRegisterHandler>();
                 services.AddTransient<KeyCloakDelegatingHandler>();

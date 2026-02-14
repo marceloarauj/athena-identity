@@ -29,7 +29,7 @@
 
   <ItemGroup>
     <Reference Include="AthenaUnionLibrary">
-      <HintPath>..\..\AthenaUnionLibrary\AthenaUnionLibrary\bin\Debug\net9.0\AthenaUnionLibrary.dll</HintPath>
+      <HintPath>..\..\AthenaUnionLibrary\AthenaUnionLibrary\bin\Debug\net10.0\AthenaUnionLibrary.dll</HintPath>
     </Reference>
   </ItemGroup>
 

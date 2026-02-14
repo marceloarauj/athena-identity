@@ -246,7 +246,6 @@ namespace Identity.Infrastructure.Migrations
                         .HasColumnName("role_id");
 
                     b.Property<string>("Sub")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("sub");
 
