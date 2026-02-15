@@ -6,6 +6,7 @@
         IUserPermissionRepository UserPermissionRepository { get; }
         IPermissionRepository PermissionRepository { get; }
         IRolePermissionRepository RolePermissionRepository { get; }
+        IUserRepository UserRepository { get; }
 
         Task BeginTransactionAsync();
         Task CommitAsync();

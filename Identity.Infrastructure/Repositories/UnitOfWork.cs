@@ -9,7 +9,8 @@ namespace Identity.Infrastructure.Repositories
         IRoleRepository roleRepository,
         IUserPermissionRepository userPermissionRepository,
         IPermissionRepository permissionRepository,
-        IRolePermissionRepository rolePermissionRepository
+        IRolePermissionRepository rolePermissionRepository,
+        IUserRepository userRepository
     ) : IUnitOfWork
     {
         private readonly AppDbContext _context = context;
@@ -19,6 +20,7 @@ namespace Identity.Infrastructure.Repositories
         public IUserPermissionRepository UserPermissionRepository { get; } = userPermissionRepository;
         public IPermissionRepository PermissionRepository { get; } = permissionRepository;
         public IRolePermissionRepository RolePermissionRepository { get; } = rolePermissionRepository;
+        public IUserRepository UserRepository { get; } = userRepository;
 
         public async Task BeginTransactionAsync()
         {

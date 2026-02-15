@@ -8,14 +8,14 @@ namespace Identity.Application.Handlers
 {
     public class UserRegisterHandler
     (
-        IUserRepository userRepository,
+        IUnitOfWork unitOfWork,
         IIdentityProvider identityProvider,
         IPermissionService permissionService
     ) : IRequestHandler<UserRegisterCommand, AthenaApiResponse<UserRegisterResponseDto>>
     {
         public async Task<AthenaApiResponse<UserRegisterResponseDto>> Handle(UserRegisterCommand request, CancellationToken cancellationToken)
         {
-            var emailExists = await userRepository.GetByEmailAsync(request.Dto.Email);
+            var emailExists = await unitOfWork.UserRepository.GetByEmailAsync(request.Dto.Email);
 
             if(emailExists != null) return AthenaApiResponse<UserRegisterResponseDto>.UnprocessableEntity("Email already exists");
 
@@ -24,18 +24,17 @@ namespace Identity.Application.Handlers
                 Email = request.Dto.Email,
                 FirstName = request.Dto.FirstName,
                 LastName = request.Dto.LastName,
-                Password = "Password",    
+                Password = "WAITING_PASSWORD",
+                RoleId = request.Dto.RoleId    
             };
 
-            await permissionService.CreateInitialPermissions(Guid.NewGuid()); // ajustar o roleId
+            await permissionService.CreateInitialPermissions(user);
 
-            await userRepository.CreateAsync(user, cancellationToken);
+            await unitOfWork.UserRepository.CreateAsync(user, cancellationToken);
 
             await identityProvider.CreateUser(request.Dto);
             
-            //SetUserRolePermissions(user);
-
-            await userRepository.SaveChangesAsync();
+            await unitOfWork.CommitAsync();
 
             return AthenaApiResponse<UserRegisterResponseDto>.Created(null);
         }

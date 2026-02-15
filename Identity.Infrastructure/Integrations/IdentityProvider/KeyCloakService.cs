@@ -1,5 +1,4 @@
 ﻿using AthenaUnionLibrary.Requests;
-using AutoMapper;
 using Identity.Application.Dto.Input;
 using Identity.Application.Dto.Output;
 using Identity.Application.Interfaces.Services;
@@ -8,8 +7,6 @@ using Identity.Infrastructure.Integrations.IdentityProvider.Output;
 using Identity.Infrastructure.Options;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using System;
-using System.Net.Http.Json;
 
 namespace Identity.Infrastructure.Integrations.IdentityProvider
 {
@@ -17,8 +14,7 @@ namespace Identity.Infrastructure.Integrations.IdentityProvider
     (
         HttpClient httpClient, 
         IOptions<KeyCloakOptions> options, 
-        ILogger<KeyCloakService> logger,
-        IMapper mapper
+        ILogger<KeyCloakService> logger
     ) : IIdentityProvider
     {
         private readonly HttpClient _httpClient = httpClient;
@@ -39,13 +35,17 @@ namespace Identity.Infrastructure.Integrations.IdentityProvider
 
             var response = await _httpClient.PostFormUrlEncoded<LoginRequest, LoginResponse>(url, login);
 
-            if (!response.Success)
+            if (!response.Success || response.Response == null)
             {
                 logger.LogInformation("Failed to Authenticate: {error}", response.Error);
                 return null;
             }
 
-            return mapper.Map<LoginResponseDto>(response.Response);
+            return new LoginResponseDto
+            {
+                Token = response.Response.Token,
+                ExpiresIn = response.Response.ExpiresIn
+            };
         }
 
         public async Task<LoginResponseDto?> SystemAuthentication()
@@ -61,8 +61,18 @@ namespace Identity.Infrastructure.Integrations.IdentityProvider
             };
 
             var response = await _httpClient.PostFormUrlEncoded<LoginRequest, LoginResponse>(url, login);
+            
+            if (!response.Success || response.Response == null)
+            {
+                logger.LogInformation("Failed to Authenticate: {error}", response.Error);
+                return null;
+            }
 
-            return mapper.Map<LoginResponseDto?>(response.Response);
+            return new LoginResponseDto
+            {
+                Token = response.Response.Token,
+                ExpiresIn = response.Response?.ExpiresIn ?? 0
+            };
         }
 
         public async Task CreateUser(UserRegisterDto dto)

@@ -4,26 +4,27 @@ using Identity.Domain.Entities;
 
 namespace Identity.Infrastructure.Services
 {
-    public class PermissionService() : IPermissionService
+    public class PermissionService(IUnitOfWork unitOfWork) : IPermissionService
     {
-        public async Task<List<UserPermissionEntity>> CreateInitialPermissions(Guid roleId)
+        public async Task<List<UserPermissionEntity>> CreateInitialPermissions(UserEntity user)
         {
-            //var initialPermissions = rolePermissionLayoutEntityRepository.FindByRoleId(roleId);
+            var initialPermissions = await unitOfWork
+                .RolePermissionRepository
+                .FindByRoleId(user.RoleId);
 
-            //var permissions = new List<UserPermissionEntity>();
+            var permissions = new List<UserPermissionEntity>();
 
-            //initialPermissions.ForEach(permission =>
-            //{
-            //    permissions.Add(new UserPermissionEntity
-            //    {
-            //        UserId = roleId,
-            //        PermissionId = permission.PermissionId,
-            //        IsGranted = true
-            //    });
-            //});
+            initialPermissions.ForEach(permission =>
+            {
+               permissions.Add(new UserPermissionEntity
+               {
+                   User = user,
+                   Permission = permission.Permission,
+                   IsGranted = true
+               });
+            });
 
-            //return permissions;
-            return [];
+            return permissions;
         }
     }
 }

@@ -5,8 +5,10 @@ using ServiceCollectionExtensions = Identity.Infrastructure.ServiceCollectionExt
 var builder = WebApplication.CreateBuilder(args);
 
 ServiceCollectionExtensions.SetConfiguration(builder.Configuration);
+
 builder.Services.AddServiceOptions();
 builder.Services.AddServices();
+builder.Services.AddMediatorHandlers();
 builder.Services.AddHttpClientServices();
 
 builder.Services.AddControllers();

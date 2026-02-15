@@ -7,11 +7,11 @@ namespace Identity.Domain.Entities
     {
         [Column("user_id")]
         [ForeignKey("User")]
-        public required Guid UserId { get; set; }
+        public Guid UserId { get; set; }
 
         [Column("permission_id")]
         [ForeignKey("Permission")]
-        public required Guid PermissionId { get; set; }
+        public Guid PermissionId { get; set; }
 
         [Column("is_granted")]
         public bool IsGranted { get; set; }

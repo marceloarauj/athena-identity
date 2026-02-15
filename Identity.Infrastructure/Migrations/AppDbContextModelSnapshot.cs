@@ -22,52 +22,6 @@ namespace Identity.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Identity.Domain.Entities.InstitutionDesignEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at");
-
-                    b.Property<string>("DangerColor")
-                        .HasColumnType("text")
-                        .HasColumnName("danger_color");
-
-                    b.Property<Guid>("InstitutionId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("institution_id");
-
-                    b.Property<string>("LogoUrl")
-                        .HasColumnType("text")
-                        .HasColumnName("logo_url");
-
-                    b.Property<string>("PrimaryColor")
-                        .HasColumnType("text")
-                        .HasColumnName("primary_color");
-
-                    b.Property<string>("SecondaryColor")
-                        .HasColumnType("text")
-                        .HasColumnName("secondary_color");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at");
-
-                    b.Property<Guid>("UpdatedBy")
-                        .HasColumnType("uuid")
-                        .HasColumnName("updated_by");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("InstitutionId");
-
-                    b.ToTable("institution_design", "institution");
-                });
-
             modelBuilder.Entity("Identity.Domain.Entities.InstitutionEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -288,17 +242,6 @@ namespace Identity.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("user_permission", "security");
-                });
-
-            modelBuilder.Entity("Identity.Domain.Entities.InstitutionDesignEntity", b =>
-                {
-                    b.HasOne("Identity.Domain.Entities.InstitutionEntity", "InstitutionEntity")
-                        .WithMany()
-                        .HasForeignKey("InstitutionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("InstitutionEntity");
                 });
 
             modelBuilder.Entity("Identity.Domain.Entities.PermissionEntity", b =>

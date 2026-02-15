@@ -1,12 +1,8 @@
 ﻿using AthenaUnionLibrary.ApiResponse;
-using AutoMapper;
 using Identity.Application.Commands;
 using Identity.Application.Dto.Output;
 using MediatR;
 using Identity.Application.Interfaces.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Identity.Domain.Entities;
 
 namespace Identity.Application.Handlers

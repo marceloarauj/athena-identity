@@ -36,7 +36,6 @@ namespace Identity.Infrastructure
                     throw new NullReferenceException("Configuration is null");
 
                 services.AddHttpClient();
-                services.AddAutoMapperProfiles();
                 services.AddMediatRHandlers();
 
                 services.AddDbContext<AppDbContext>(options =>
@@ -49,13 +48,17 @@ namespace Identity.Infrastructure
                 services.AddTransient<IUserPermissionRepository, UserPermissionRepository>();
                 services.AddTransient<IRoleRepository, RoleRepository>();
                 services.AddTransient<IRolePermissionRepository, RolePermissionRepository>();
+                services.AddTransient<IPermissionRepository, PermissionRepository>();
+            }
 
+            public void AddMediatorHandlers()
+            {
                 services.AddTransient<CreateRoleHandler>();
                 services.AddTransient<UserAuthenticateHandler>();
                 services.AddTransient<UserRegisterHandler>();
                 services.AddTransient<KeyCloakDelegatingHandler>();
             }
-
+            
             public void AddHttpClientServices()
             {
                 services.AddHttpClient<IIdentityProvider, KeyCloakService>()
