@@ -8,5 +8,6 @@ namespace Identity.Application.Dto.Input
         public required string LastName { get; set; }
         public required string Email { get; set; }
         public required Guid RoleId { get; set; }
+        public Guid InstitutionId { get; set; }
     }
 }

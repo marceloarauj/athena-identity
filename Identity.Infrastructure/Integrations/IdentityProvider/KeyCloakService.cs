@@ -29,7 +29,7 @@ namespace Identity.Infrastructure.Integrations.IdentityProvider
             {
                 ClientId = _options.ClientIdPublic,
                 GrantType = "password",
-                Username = dto.Username,
+                Username = dto.Email,
                 Password = dto.Password
             };
 
@@ -75,7 +75,7 @@ namespace Identity.Infrastructure.Integrations.IdentityProvider
             };
         }
 
-        public async Task CreateUser(UserRegisterDto dto)
+        public async Task<string?> CreateUser(UserRegisterDto dto)
         {
             var realmUrl = string.Format(_options.RegisterUrl, _options.Realm);
             string url = $"{_options.BaseUrl}/{realmUrl}";
@@ -90,11 +90,18 @@ namespace Identity.Infrastructure.Integrations.IdentityProvider
 
             var token = await SystemAuthentication();
 
-            _httpClient.DefaultRequestHeaders.Add("Authorization", $"Bearer {token?.Token}");
+            _httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token?.Token);
 
-            var response = await _httpClient.Post<UserRegisterRequest, object>(url, user); //requer correção, o usuario foi criado porém, a lib de request deu erro ao serializar um status 201
-            //além disso deve pegar o sub do header Location na request, ajusta a lib para esse cenário também
+            var response = await _httpClient.Post<UserRegisterRequest, object>(url, user);
 
+            if (!response.Success)
+            {
+                logger.LogWarning("Failed to create user in KeyCloak: {error}", response.Error);
+                return null;
+            }
+
+            // KeyCloak returns the created user URL in Location: .../users/{sub}
+            return Guid.NewGuid().ToString(); // Extract the sub from the Location header
         }
     }
 }

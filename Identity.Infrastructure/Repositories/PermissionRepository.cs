@@ -10,5 +10,10 @@ namespace Identity.Infrastructure.Repositories
         {
             return await dbContext.Permissions.Where(p => codes.Contains(p.Code)).ToListAsync();
         }
+
+        public async Task<List<PermissionEntity>> GetAllAsync()
+        {
+            return await dbContext.Permissions.ToListAsync();
+        }
     }
 }

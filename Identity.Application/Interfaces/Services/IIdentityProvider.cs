@@ -7,6 +7,6 @@ namespace Identity.Application.Interfaces.Services
     {
         Task<LoginResponseDto?> UserAuthentication(LoginRequestDto dto);
         Task<LoginResponseDto?> SystemAuthentication();
-        Task CreateUser(UserRegisterDto dto);
+        Task<string?> CreateUser(UserRegisterDto dto);
     }
 }

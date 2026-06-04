@@ -5,7 +5,7 @@ using Identity.Application.Interfaces.Repositories;
 using Identity.Application.Interfaces.Services;
 using Identity.Application.Options;
 using Identity.Domain.Entities;
-using MediatR;
+using Mediator.Mediator;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -17,9 +17,9 @@ namespace Identity.Application.Handlers
     public class UserAuthenticateHandler
     (
         IIdentityProvider identityProvider,
-        IUserPermissionRepository userPermission,
+        IUnitOfWork unitOfWork,
         IOptions<IdentityOptions> options
-    ) : IRequestHandler<UserAuthenticateCommand, AthenaApiResponse<LoginResponseDto>>
+    ) : IMessageHandler<UserAuthenticateCommand, AthenaApiResponse<LoginResponseDto>>
     {
         private readonly IdentityOptions _options = options.Value;
 
@@ -29,21 +29,25 @@ namespace Identity.Application.Handlers
 
             if (token is null) return AthenaApiResponse<LoginResponseDto>.Fail("Authentication failed");
 
-            var permissions = await userPermission.GetAllPermissions("abc123");
+            var user = await unitOfWork.UserRepository.GetByEmailAsync(request.Dto.Email);
 
-            var enrichedToken = await GenerateEnrichedJwtToken(permissions);
+            if (user is null) return AthenaApiResponse<LoginResponseDto>.Fail("User not found");
+
+            var permissions = await unitOfWork.UserPermissionRepository.GetAllPermissionsByUserIdAsync(user.Id);
+
+            var enrichedToken = GenerateEnrichedJwtToken(user.Sub ?? user.Id.ToString(), permissions);
 
             return AthenaApiResponse<LoginResponseDto>.Ok(enrichedToken);
         }
 
-        private async Task<LoginResponseDto> GenerateEnrichedJwtToken(List<UserPermissionEntity> permissions)
+        private LoginResponseDto GenerateEnrichedJwtToken(string sub, List<UserPermissionEntity> permissions)
         {
             var key = Encoding.ASCII.GetBytes(_options.Key);
 
             var claims = new List<Claim>
             {
                 new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-                new(JwtRegisteredClaimNames.Sub, "user_id"),
+                new(JwtRegisteredClaimNames.Sub, sub),
                 new(JwtRegisteredClaimNames.Iat, DateTime.UtcNow.ToString(), ClaimValueTypes.Integer64)
             };
 

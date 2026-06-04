@@ -1,7 +1,7 @@
 ﻿using AthenaUnionLibrary.ApiResponse;
 using Identity.Application.Commands;
 using Identity.Application.Dto.Input;
-using MediatR;
+using Mediator.Mediator;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Identity.Controllers

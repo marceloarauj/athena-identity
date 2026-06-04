@@ -1,9 +1,9 @@
 ﻿using AthenaUnionLibrary.ApiResponse;
+using AthenaUnionLibrary.Authorization;
 using Identity.Application.Commands;
 using Identity.Application.Dto.Input;
-using MediatR;
+using Mediator.Mediator;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 
 namespace Identity.Controllers
 {
@@ -12,6 +12,7 @@ namespace Identity.Controllers
     public class RoleController(IMediator mediator) : ControllerBase
     {
         [HttpPost]
+        [AthenaPermission("CREATE_ROLE")]
         public async Task<IActionResult> CreateRole(CreateRoleDto dto)
         {
             var response = await mediator.Send(new CreateRoleCommand(dto));
@@ -19,6 +20,7 @@ namespace Identity.Controllers
         }
 
         [HttpPut("{id}")]
+        [AthenaPermission("UPDATE_ROLE")]
         public IActionResult UpdateRole(int id)
         {
             throw new NotImplementedException();

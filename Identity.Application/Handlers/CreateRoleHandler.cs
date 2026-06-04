@@ -1,7 +1,7 @@
 ﻿using AthenaUnionLibrary.ApiResponse;
 using Identity.Application.Commands;
 using Identity.Application.Dto.Output;
-using MediatR;
+using Mediator.Mediator;
 using Identity.Application.Interfaces.Repositories;
 using Identity.Domain.Entities;
 
@@ -10,7 +10,7 @@ namespace Identity.Application.Handlers
     public class CreateRoleHandler
     (
         IUnitOfWork unitOfWork
-    ) : IRequestHandler<CreateRoleCommand, AthenaApiResponse<CreateRoleResponseDto>>
+    ) : IMessageHandler<CreateRoleCommand, AthenaApiResponse<CreateRoleResponseDto>>
     {
         public async Task<AthenaApiResponse<CreateRoleResponseDto>> Handle(CreateRoleCommand request, CancellationToken cancellationToken)
         {

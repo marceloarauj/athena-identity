@@ -13,7 +13,10 @@ namespace Identity.Infrastructure.Repositories
 
         public async Task<List<RolePermissionEntity>> FindByRoleId(Guid roleId)
         {
-            return await dbContext.RolePermissions.Where(rp => rp.RoleId == roleId).ToListAsync();
+            return await dbContext.RolePermissions
+                .Where(rolePermission => rolePermission.RoleId == roleId)
+                .Include(rolePermission => rolePermission.Permission)
+                .ToListAsync();
         }
     }
 }

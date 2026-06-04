@@ -1,9 +1,9 @@
 ﻿using AthenaUnionLibrary.ApiResponse;
 using Identity.Application.Dto.Input;
 using Identity.Application.Dto.Output;
-using MediatR;
+using Mediator.Mediator;
 
 namespace Identity.Application.Commands
 {
-    public record UserAuthenticateCommand(LoginRequestDto Dto) : IRequest<AthenaApiResponse<LoginResponseDto>>;
+    public record UserAuthenticateCommand(LoginRequestDto Dto) : IRequestMessage<AthenaApiResponse<LoginResponseDto>>;
 }

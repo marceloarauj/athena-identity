@@ -1,7 +1,7 @@
 using AthenaUnionLibrary.ApiResponse;
 using Identity.Application.Commands;
 using Identity.Application.Dto.Input;
-using MediatR;
+using Mediator.Mediator;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Identity.Controllers
@@ -17,5 +17,11 @@ namespace Identity.Controllers
             return response.AsResult();
         }
 
+        [HttpPost("admin")]
+        public async Task<IActionResult> RegisterAdminUser([FromBody] RegisterAdminUserDto dto)
+        {
+            var response = await mediator.Send(new RegisterAdminUserCommand(dto));
+            return response.AsResult();
+        }
     }
 }

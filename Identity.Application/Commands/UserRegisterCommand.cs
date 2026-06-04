@@ -1,8 +1,8 @@
 ﻿using AthenaUnionLibrary.ApiResponse;
 using Identity.Application.Dto.Input;
-using MediatR;
+using Mediator.Mediator;
 
 namespace Identity.Application.Commands
 {
-    public record UserRegisterCommand(UserRegisterDto Dto) : IRequest<AthenaApiResponse<UserRegisterResponseDto>>;
+    public record UserRegisterCommand(UserRegisterDto Dto) : IRequestMessage<AthenaApiResponse<UserRegisterResponseDto>>;
 }

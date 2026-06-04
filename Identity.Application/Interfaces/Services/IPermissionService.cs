@@ -4,6 +4,7 @@ namespace Identity.Application.Interfaces.Services
 {
     public interface IPermissionService
     {
-        Task<List<UserPermissionEntity>> CreateInitialPermissions(UserEntity user);
+        Task CreateInitialPermissions(UserEntity user);
+        Task CreateAllPermissions(UserEntity user);
     }
 }

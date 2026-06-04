@@ -6,25 +6,34 @@ namespace Identity.Infrastructure.Services
 {
     public class PermissionService(IUnitOfWork unitOfWork) : IPermissionService
     {
-        public async Task<List<UserPermissionEntity>> CreateInitialPermissions(UserEntity user)
+        public async Task CreateInitialPermissions(UserEntity user)
         {
-            var initialPermissions = await unitOfWork
+            var rolePermissions = await unitOfWork
                 .RolePermissionRepository
                 .FindByRoleId(user.RoleId);
 
-            var permissions = new List<UserPermissionEntity>();
-
-            initialPermissions.ForEach(permission =>
+            var permissions = rolePermissions.Select(rp => new UserPermissionEntity
             {
-               permissions.Add(new UserPermissionEntity
-               {
-                   User = user,
-                   Permission = permission.Permission,
-                   IsGranted = true
-               });
-            });
+                User = user,
+                Permission = rp.Permission,
+                IsGranted = true
+            }).ToList();
 
-            return permissions;
+            await unitOfWork.UserPermissionRepository.AddRangeAsync(permissions);
+        }
+
+        public async Task CreateAllPermissions(UserEntity user)
+        {
+            var allPermissions = await unitOfWork.PermissionRepository.GetAllAsync();
+
+            var permissions = allPermissions.Select(p => new UserPermissionEntity
+            {
+                User = user,
+                Permission = p,
+                IsGranted = true
+            }).ToList();
+
+            await unitOfWork.UserPermissionRepository.AddRangeAsync(permissions);
         }
     }
 }

@@ -15,12 +15,22 @@ namespace Identity.Tests.Integration
         {
             // Arrange
             var uow = new Mock<IUnitOfWork>();
-            uow.Setup(u => u.RoleRepository).Returns(() =>
+
+            var roleRepoMock = new Mock<IRoleRepository>();
+            roleRepoMock.Setup(r => r.GetByName("Admin")).ReturnsAsync((RoleEntity?)null);
+            uow.Setup(u => u.RoleRepository).Returns(roleRepoMock.Object);
+
+            var permissions = new List<PermissionEntity>
             {
-                var repoMock = new Mock<IRoleRepository>();
-                repoMock.Setup(r => r.GetByName("Admin")).ReturnsAsync((RoleEntity?)null);
-                return repoMock.Object;
-            });
+                new() { Code = "Permission1", Description = "Permission1" },
+                new() { Code = "Permission2", Description = "Permission2" }
+            };
+            var permissionRepoMock = new Mock<IPermissionRepository>();
+            permissionRepoMock.Setup(r => r.GetByCodesAsync(It.IsAny<List<string>>())).ReturnsAsync(permissions);
+            uow.Setup(u => u.PermissionRepository).Returns(permissionRepoMock.Object);
+
+            var rolePermissionRepoMock = new Mock<IRolePermissionRepository>();
+            uow.Setup(u => u.RolePermissionRepository).Returns(rolePermissionRepoMock.Object);
 
             var roleEntity = new RoleEntity { Name = "Admin", Description = "User Admin" };
 
