@@ -1,22 +1,29 @@
-﻿using Identity.Domain.Entities;
+using Identity.Domain.Entities;
 
 namespace Identity.Infrastructure.Seeds
 {
     public class RoleSeed : IDbSeed
     {
+        public int Order => 1;
+
         public void Apply(AppDbContext context)
         {
-            if (context.Roles.Any()) return;
-
-            var roles = new List<RoleEntity>
+            var roles = new[]
             {
-                new () { Name = "Admin", Description = "Administrator with full access" },
-                new () { Name = "User", Description = "Regular user with limited access" },
-                new () { Name = "Manager", Description = "Manager with elevated access" }
+                ("Admin",   "Administrator with full access"),
+                ("User",    "Regular user with limited access"),
+                ("Manager", "Manager with elevated access")
             };
 
-            context.Roles.AddRange(roles);
+            foreach (var (name, description) in roles)
+            {
+                if (!context.Roles.Any(r => r.Name == name))
+                {
+                    context.Roles.Add(new RoleEntity { Name = name, Description = description });
+                }
+            }
+
             context.SaveChanges();
-        } 
+        }
     }
 }

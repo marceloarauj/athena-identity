@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Identity.Infrastructure
@@ -10,9 +10,9 @@ namespace Identity.Infrastructure
             var assembly = typeof(AppDbContext).Assembly;
 
             var seedTypes = assembly.GetTypes()
-                .Where(t => typeof(Seeds.IDbSeed).IsAssignableFrom(t) 
-                            && !t.IsInterface 
-                            && !t.IsAbstract 
+                .Where(t => typeof(Seeds.IDbSeed).IsAssignableFrom(t)
+                            && !t.IsInterface
+                            && !t.IsAbstract
                             && t.Namespace == "Identity.Infrastructure.Seeds")
                 .ToList();
 
@@ -21,7 +21,7 @@ namespace Identity.Infrastructure
 
             context.Database.Migrate();
 
-            foreach (var seedType in seedTypes)
+            foreach (var seedType in seedTypes.OrderBy(t => ((Seeds.IDbSeed)Activator.CreateInstance(t)!).Order))
             {
                 var seed = (Seeds.IDbSeed)Activator.CreateInstance(seedType)!;
                 seed.Apply(context);
